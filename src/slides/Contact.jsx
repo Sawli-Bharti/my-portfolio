@@ -1,21 +1,44 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, Linkedin, Github, Instagram, Send } from 'lucide-react';
 import SocialMedia from '../components/SocialMedia';
 
 const Contact = () => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setIsSubmitting(true);
+    setSubmitStatus('');
+    
+    // Using FormSubmit.co for zero-config email sending directly to your inbox
     const formData = new FormData(e.target);
-    const name = formData.get('name');
-    const email = formData.get('email');
-    const message = formData.get('message');
-    
-    const subject = encodeURIComponent(`Portfolio Contact from ${name}`);
-    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
-    
-    window.location.href = `mailto:bhartisawli@gmail.com?subject=${subject}&body=${body}`;
+    const data = Object.fromEntries(formData.entries());
+
+    try {
+      const response = await fetch("https://formsubmit.co/ajax/bhartisawli@gmail.com", {
+        method: "POST",
+        headers: { 
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(data)
+      });
+      
+      const result = await response.json();
+      // FormSubmit returns result.success as a string "true" or boolean true depending on context
+      if (result.success === "true" || result.success === true) {
+        setSubmitStatus("✅ Success! Your message has been sent.");
+        e.target.reset();
+      } else {
+        setSubmitStatus("❌ Something went wrong. Please try again.");
+      }
+    } catch (error) {
+      setSubmitStatus("❌ Cannot send message at the moment.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -60,7 +83,7 @@ const Contact = () => {
            transition={{ duration: 0.8, delay: 0.2 }}
            className="bg-[var(--card)] p-10 md:p-14 rounded-[3rem] shadow-[0_30px_60px_-15px_rgba(0,0,0,0.05)] dark:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.5)]  w-full max-w-xl mx-auto lg:ml-auto"
         >
-          <form onSubmit={handleSubmit} className="flex flex-col gap-12">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-12 text-[var(--text)]">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
               <div className="flex flex-col">
                 <input 
@@ -68,7 +91,7 @@ const Contact = () => {
                   name="name"
                   placeholder="Your Name" 
                   required
-                  className="bg-transparent border-b border-[#E5E7EB] dark:border-zinc-800 py-3 text-[#1C1D20] dark:text-white placeholder-[#A3A6AF] dark:placeholder-gray-500 font-semibold focus:outline-none focus:border-[#1C1D20] dark:focus:border-white transition-colors"
+                  className="bg-transparent border-b border-[#E5E7EB] dark:border-zinc-800 py-3  placeholder-[#A3A6AF] dark:placeholder-gray-500 font-semibold focus:outline-none focus:border-[#1C1D20] dark:focus:border-white transition-colors"
                 />
               </div>
               <div className="flex flex-col">
@@ -77,7 +100,7 @@ const Contact = () => {
                   name="email"
                   placeholder="Your Email" 
                   required
-                  className="bg-transparent border-b border-[#E5E7EB] dark:border-zinc-800 py-3 text-[#1C1D20] dark:text-white placeholder-[#A3A6AF] dark:placeholder-gray-500 font-semibold focus:outline-none focus:border-[#1C1D20] dark:focus:border-white transition-colors"
+                  className="bg-transparent border-b border-[#E5E7EB] dark:border-zinc-800 py-3  placeholder-[#A3A6AF] dark:placeholder-gray-500 font-semibold focus:outline-none focus:border-[#1C1D20] dark:focus:border-white transition-colors"
                 />
               </div>
             </div>
@@ -88,17 +111,24 @@ const Contact = () => {
                 placeholder="Tell me about your project..." 
                 required
                 rows={3}
-                className="bg-transparent border-b border-[#E5E7EB] dark:border-zinc-800 py-3 text-[#1C1D20] dark:text-white placeholder-[#A3A6AF] dark:placeholder-gray-500 font-semibold focus:outline-none focus:border-[#1C1D20] dark:focus:border-white transition-colors resize-none"
+                className="bg-transparent border-b border-[#E5E7EB] dark:border-zinc-800 py-3 text-[var(--text)]  placeholder-[#A3A6AF] dark:placeholder-gray-500 font-semibold focus:outline-none focus:border-[#1C1D20] dark:focus:border-white transition-colors resize-none"
               ></textarea>
             </div>
 
-            <button 
-              type="submit"
-              className="mt-6 self-start flex items-center justify-center gap-3 bg-[#13151A] dark:bg-white text-white dark:text-black px-8 py-5 rounded-full font-black text-xs tracking-widest uppercase transition-transform hover:scale-105 shadow-xl"
-            >
-              SEND MESSAGE
-              <Send className="w-4 h-4 ml-1" strokeWidth={2.5} />
-            </button>
+            <div className="flex flex-col items-start gap-4">
+              <button 
+                type="submit"
+                disabled={isSubmitting}
+                className={`mt-6 flex items-center justify-center gap-3 bg-[#13151A] dark:bg-white text-[var(--text)] px-8 py-5 rounded-full font-black text-xs tracking-widest uppercase transition-transform shadow-xl ${isSubmitting ? 'opacity-70 cursor-not-allowed' : 'hover:scale-105'}`}
+              >
+                {isSubmitting ? 'SENDING...' : 'SEND MESSAGE'}
+                {!isSubmitting && <Send className="w-4 h-4 ml-1" strokeWidth={2.5} />}
+              </button>
+              
+              {submitStatus && (
+                <p className="text-sm font-semibold mt-2 opacity-80 animate-pulse text-[var(--text)]">{submitStatus}</p>
+              )}
+            </div>
           </form>
         </motion.div>
 
