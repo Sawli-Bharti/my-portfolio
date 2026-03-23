@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+/* Light Theme */
+:root {
+  --bg: #f8fafc;
+  --text: #0f172a;
+  --card: #ffffff;
+  --accent: #a855f7;
+  --accent2: #3b82f6;
+}
+
+.dark {
+  --bg: #020617;
+  --text: #f8fafc;
+  --card: #0f172a;
+  --accent: #818cf8;
+  --secondary: #38bdf8;
+}
+
+/* Apply globally */
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
