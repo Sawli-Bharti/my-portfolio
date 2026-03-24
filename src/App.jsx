@@ -7,6 +7,7 @@ import About from './slides/About';
 import Skills from './slides/Skills';
 import Projects from './slides/Projects';
 import Certifications from './slides/Certifications';
+import Achievements from './slides/Achievements';
 import Contact from './slides/Contact';
 import Loader from './components/Loader';
 
@@ -36,6 +37,7 @@ function App() {
           <Skills />
           <Projects />
           <Certifications />
+          <Achievements />
           <Contact />
         </main>
       </div>

@@ -1,24 +1,19 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import AboutCard from '../components/AboutCard';
 
 const About = () => {
-  const cards = [
+  const education = [
     {
-      title: "Frontend",
-      description: "Building responsive, accessible, and visually appealing interfaces using React, Tailwind CSS, and modern animations."
+      degree: "B.Tech in Computer Science and Engineering",
+      university: "Lovely Professional University Punjab",
+      duration: "2024 - 2027",
+      score: "Current CGPA: 8.49"
     },
     {
-      title: "Backend",
-      description: "Designing robust, scalable APIs and server logic using architectures like Spring Boot and Node.js."
-    },
-    {
-      title: "Strength",
-      description: "A passionate problem-solver with a strong focus on clean code, system architecture, and optimization."
-    },
-    {
-      title: "Mindset",
-      description: "Continuous learner dedicated to mastering new tech, pushing boundaries, and building impactful products."
+      degree: "Diploma in CSE",
+      university: "New Government Polytechnic Patna13",
+      duration: "2021 - 2024",
+      score: "CGPA: 9.17"
     }
   ];
 
@@ -61,15 +56,35 @@ const About = () => {
           </p>
         </motion.div>
 
-        {/* Right Column: 4 About Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          {cards.map((card, index) => (
-            <AboutCard 
+        {/* Right Column: Education Details */}
+        <div className="flex flex-col gap-6 w-full">
+          <h3 className="text-3xl font-bold text-gray-800 dark:text-gray-200 mb-2 border-b-2 border-[var(--accent)] pb-2 inline-block self-start">
+            Education
+          </h3>
+          {education.map((edu, index) => (
+            <motion.div 
               key={index}
-              title={card.title}
-              description={card.description}
-              delay={0.1 + (index * 0.15)}
-            />
+              initial={{ opacity: 0, scale: 0.9, y: 30 }}
+              whileInView={{ opacity: 1, scale: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.2 + (index * 0.2) }}
+              className="p-6 bg-[var(--card)] rounded-2xl shadow-lg hover:shadow-xl transition-shadow dark:border-gray-800 relative group"
+            >
+              <div className="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-[var(--accent)] to-[var(--accent2)] rounded-l-2xl opacity-80 group-hover:opacity-100 transition-opacity"></div>
+              <div className="pl-4">
+                <h4 className="text-xl md:text-2xl font-bold text-[var(--text)]">{edu.degree}</h4>
+                <h5 className="text-gray-500 font-bold">{edu.university}</h5>
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mt-3 text-gray-600 dark:text-gray-400 gap-2">
+                  
+                  <span className="font-medium bg-[var(--card)] px-3 py-1 rounded-full text-sm w-fit inline-block">
+                    {edu.duration}
+                  </span>
+                  <span className="font-semibold text-[var(--accent)]">
+                    {edu.score}
+                  </span>
+                </div>
+              </div>
+            </motion.div>
           ))}
         </div>
         

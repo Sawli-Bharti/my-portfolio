@@ -61,6 +61,7 @@ const Navbar = () => {
     { name: 'Skills', id: 'skills' },
     { name: 'Projects', id: 'projects' },
     { name: 'Certifications', id: 'certifications' },
+    { name: 'Achievements', id: 'achievements' },
     { name: 'Contact', id: 'contact' },
   ];
 
