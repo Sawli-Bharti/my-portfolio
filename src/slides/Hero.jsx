@@ -1,7 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 
-import profilePhoto from "../assets/profilephoto.png";
+import profilePhoto from "../assets/profilephoto.jpg";
 import SocialMedia from "../components/SocialMedia";
 
 

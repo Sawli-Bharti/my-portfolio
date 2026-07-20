@@ -8,15 +8,6 @@ import couponco from '../assets/couponco.png';
 
 const projects = [
   {
-    title: 'Travel Management System',
-    problem: 'Identifying at-risk employees through behavioral and historical data analytics.',
-    description: 'A comprehensive travel platform supporting both user and admin roles to streamline bookings, package browsing, and inquiry handling.',
-    tags: ['HTML', 'TAILWIND', 'JAVASCRIPT', 'PHP', 'APACHE'],
-    githubUrl: 'https://github.com/Sawli-Bharti/travel-management',
-    demoUrl: '#',
-    img: travel
-  },
-  {
     title: 'CouponCo',
     problem: 'Creating low-latency, secure P2P connections over typical networks.',
     description: 'A full-stack organizing platform designed to streamline the process of saving, managing, and retrieving discount coupons for everyday users.',
@@ -24,6 +15,22 @@ const projects = [
     githubUrl: 'https://github.com/Sawli-Bharti/coupon-organizer',
     demoUrl: '#',
     img: couponco
+  },
+  {
+    title: 'SplitMate',
+    problem: 'Simplifying group expense tracking, complex balance settlements, and debt management in real time.',
+    description: 'An intelligent expense-sharing platform supporting multiple split strategies, normalized debt tracking, and real-time group communication via WebSockets.',
+    tags: ['REACT.JS', 'SPRING BOOT', 'MYSQL', 'WEBSOCKET'],
+    githubUrl: 'https://github.com/Sawli-Bharti/SplitMate',
+    demoUrl: 'https://split-mate-tan.vercel.app/'
+ },
+  {
+    title: 'ShortLinkX',
+    problem: 'Managing long URLs, generating custom aliases, and tracking click analytics reliably at scale.',
+    description: 'An intelligent URL management platform supporting custom alias creation, link expiration, and tracked redirect workflows.',
+    tags: ['SPRING BOOT', 'MYSQL', 'JWT AUTHENTICATION', 'SWAGGER/OPENAPI'],
+    githubUrl: 'https://github.com/Sawli-Bharti/ShortLinkX',
+    demoUrl: '#'
   },
   {
     title: 'Rento',
